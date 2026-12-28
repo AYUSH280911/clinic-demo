@@ -11,7 +11,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.5 var(--l
 h1,h2,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul{list-style:none}
 h1,h2{font-weight:700;line-height:1;text-wrap:balance;letter-spacing:-.015em;font-stretch:112%}
 h1:lang(mr),h1:lang(hi),h2:lang(mr),h2:lang(hi){line-height:1.25;letter-spacing:0}
-[tabindex="-1"]:focus{outline:none}
+[tabindex="-1"]:focus{outline:none;box-shadow:none}
 a{color:inherit}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px var(--wine)}
 ::selection{background:var(--sun);color:var(--ink)}
