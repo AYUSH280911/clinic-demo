@@ -1,0 +1,115 @@
+/* Everything that changes from one clinic to the next is in this file.
+   Change the name, hours, rooms, doctors and prices here. Leave app.js and style.css alone. */
+window.CLINIC = {
+  key: "payvat-demo",
+  name: "Payvat Clinic & Hospital",
+  short: "Payvat",
+  strip: "Demo website. The clinic, doctors and prices are samples.",
+  h1: "Know the bill before you leave home.",
+  sub: "Every check-up, test and operation here has its price written down. Follow a line to the right room, then add up what you need.",
+  hero: { src: "img/hero.webp", alt: "A doctor listens to an older man's chest with a stethoscope" },
+  /* minutes after midnight, India time. 0 is Sunday. */
+  hours: { 0: [[540, 780]], 1: [[480, 1230]], 2: [[480, 1230]], 3: [[480, 1230]], 4: [[480, 1230]], 5: [[480, 1230]], 6: [[480, 1230]] },
+  hoursNote: "Sample timings",
+  address: ["Opposite the ST stand", "Your town, Maharashtra"],
+  addressNote: "Sample address. Your clinic's own address and a map go here.",
+  phone: "00000 00000",
+  phoneNote: "Sample number. On your own site this button dials your reception.",
+  board: { title: "Who is in right now", on: "In", off: "Out" },
+
+  /* Order matters: the first room is the first one down the page. */
+  rooms: [
+    { id: "medicine", color: "#F6B93B", place: "Room 1", doctors: ["nilesh"], layout: "a",
+      en: "Fever, sugar and BP", mr: "ताप, साखर आणि बीपी", hi: "बुखार, शुगर और बीपी",
+      hint: "General check-ups, ECG, dressing",
+      about: "Start here if you are not sure where to go. The physician sees you first and sends you to another room only if you need it.",
+      img: "img/med.webp", alt: "A physician checks a young man's blood pressure at a desk", show: ["visit", "follow", "bpsugar", "ecg"] },
+    { id: "tests", color: "#C6DB52", place: "Room 2", doctors: ["lab"], layout: "b",
+      en: "Tests and scans", mr: "तपासण्या आणि स्कॅन", hi: "जाँच और स्कैन",
+      hint: "Blood, urine, X-ray, sonography",
+      about: "Walk in without an appointment for blood and urine tests. For a fasting test, come before breakfast.",
+      img: "img/lab.webp", alt: "Gloved hands hold a blood sample tube", show: ["cbc", "hba1c", "thyroid", "xray", "usg"] },
+    { id: "skin", color: "#F4A3BF", place: "Room 3", doctors: ["rukmini"], layout: "c",
+      en: "Skin and hair", mr: "त्वचा आणि केस", hi: "त्वचा और बाल",
+      hint: "Pimples, hair fall, laser, warts",
+      about: "The first visit decides the treatment. You get the number of sittings and the total in writing before anything starts.",
+      img: "img/skin.webp", alt: "A gowned specialist uses a laser on a woman's forehead while she wears eye shields", show: ["skinvisit", "peel", "laser", "prp"] },
+    { id: "teeth", color: "#8ED6C4", place: "Room 4", doctors: ["sameer"], layout: "d",
+      en: "Teeth", mr: "दात", hi: "दाँत",
+      hint: "Cleaning, filling, root canal",
+      about: "A root canal takes more than one visit. The price here is for the whole tooth, not for each visit.",
+      img: "img/teeth.webp", alt: "A dentist in a mask works under a lamp with a jaw X-ray behind", show: ["dental", "clean", "fill", "rcfront", "rcback"] },
+    { id: "mother", color: "#FF8F6B", place: "Room 5", doctors: ["vaishali", "pratik"], layout: "b",
+      en: "Pregnancy and children", mr: "गरोदरपण आणि मुले", hi: "गर्भावस्था और बच्चे",
+      hint: "Check-ups, delivery, vaccines",
+      about: "Bring the pregnancy file or the child's vaccine card. We write in the same one, so nothing is lost.",
+      img: "img/mother.webp", alt: "A mother in a red dupatta holds her little boy", show: ["pregvisit", "childvisit", "normal", "csection"] },
+    { id: "operations", color: "#8CC8F2", place: "First floor", doctors: ["kavita"], layout: "c",
+      en: "Operations and beds", mr: "शस्त्रक्रिया आणि बेड", hi: "ऑपरेशन और बेड",
+      hint: "Ward, private room, surgery",
+      about: "One relative can stay the night. You get a written estimate before admission, and we ask you again before adding anything to it.",
+      img: "img/ward.webp", alt: "A clean ward with adjustable beds and curtains between them", show: ["ward", "private", "cataract", "hernia"] }
+  ],
+
+  items: [
+    { id: "visit", room: "medicine", price: 400, en: "Doctor visit, first time", mr: "डॉक्टरांची पहिली तपासणी", hi: "डॉक्टर की पहली जाँच" },
+    { id: "follow", room: "medicine", price: 200, en: "Follow-up within 7 days", mr: "7 दिवसांच्या आत पुन्हा तपासणी", hi: "7 दिन के अंदर दोबारा जाँच" },
+    { id: "bpsugar", room: "medicine", price: 100, en: "BP and finger-prick sugar check", mr: "बीपी आणि बोटातून साखर तपासणी", hi: "बीपी और उँगली से शुगर जाँच" },
+    { id: "ecg", room: "medicine", price: 300, en: "ECG (heart tracing)", mr: "ईसीजी (हृदयाची तपासणी)", hi: "ईसीजी (दिल की जाँच)" },
+    { id: "neb", room: "medicine", price: 150, en: "Nebuliser for breathing trouble", mr: "श्वासाच्या त्रासासाठी नेब्युलायझर", hi: "साँस की तकलीफ़ के लिए नेबुलाइज़र" },
+    { id: "dress", room: "medicine", price: 200, en: "Wound cleaning and dressing", mr: "जखम साफ करणे आणि पट्टी", hi: "घाव की सफ़ाई और पट्टी" },
+    { id: "drip", room: "medicine", price: 800, en: "Saline drip with a bed for half a day", mr: "सलाईन आणि अर्ध्या दिवसासाठी बेड", hi: "सलाइन और आधे दिन के लिए बेड" },
+
+    { id: "cbc", room: "tests", price: 300, en: "Complete blood count (CBC)", mr: "रक्ताची संपूर्ण तपासणी (CBC)", hi: "ख़ून की पूरी जाँच (CBC)" },
+    { id: "hba1c", room: "tests", price: 500, en: "3-month sugar average (HbA1c)", mr: "3 महिन्यांची सरासरी साखर (HbA1c)", hi: "3 महीने की औसत शुगर (HbA1c)" },
+    { id: "thyroid", room: "tests", price: 500, en: "Thyroid (T3, T4, TSH)", mr: "थायरॉईड (T3, T4, TSH)", hi: "थायरॉइड (T3, T4, TSH)" },
+    { id: "lipid", room: "tests", price: 600, note: "fast", en: "Cholesterol (lipid profile)", mr: "कोलेस्टेरॉल (लिपिड प्रोफाइल)", hi: "कोलेस्ट्रॉल (लिपिड प्रोफ़ाइल)" },
+    { id: "lft", room: "tests", price: 650, en: "Liver function (LFT)", mr: "यकृताची तपासणी (LFT)", hi: "लिवर की जाँच (LFT)" },
+    { id: "kft", room: "tests", price: 650, en: "Kidney function (KFT)", mr: "मूत्रपिंडाची तपासणी (KFT)", hi: "किडनी की जाँच (KFT)" },
+    { id: "urine", room: "tests", price: 250, en: "Urine test", mr: "लघवीची तपासणी", hi: "पेशाब की जाँच" },
+    { id: "xray", room: "tests", price: 350, en: "Chest X-ray", mr: "छातीचा एक्स-रे", hi: "छाती का एक्स-रे" },
+    { id: "usg", room: "tests", price: 1000, en: "Sonography, abdomen", mr: "पोटाची सोनोग्राफी", hi: "पेट की सोनोग्राफ़ी" },
+    { id: "full", room: "tests", price: 2000, note: "fast", en: "Full body check-up", mr: "संपूर्ण शरीर तपासणी", hi: "पूरे शरीर की जाँच" },
+
+    { id: "skinvisit", room: "skin", price: 800, en: "Skin specialist visit", mr: "त्वचारोग तज्ज्ञांची तपासणी", hi: "त्वचा रोग विशेषज्ञ की जाँच" },
+    { id: "peel", room: "skin", price: 2500, from: 1, unit: "session", en: "Chemical peel", mr: "केमिकल पील", hi: "केमिकल पील" },
+    { id: "needle", room: "skin", price: 4000, from: 1, unit: "session", en: "Microneedling for pimple marks", mr: "मुरुमांच्या डागांसाठी मायक्रोनीडलिंग", hi: "मुँहासों के निशान के लिए माइक्रोनीडलिंग" },
+    { id: "laser", room: "skin", price: 2000, from: 1, unit: "session", en: "Laser hair reduction, small area", mr: "लेझरने केस कमी करणे, लहान भाग", hi: "लेज़र से बाल कम करना, छोटा हिस्सा" },
+    { id: "prp", room: "skin", price: 5000, from: 1, unit: "session", en: "PRP for hair fall", mr: "केस गळतीसाठी PRP", hi: "बाल झड़ने के लिए PRP" },
+    { id: "wart", room: "skin", price: 1000, from: 1, en: "Wart removal", mr: "चामखीळ काढणे", hi: "मस्सा हटाना" },
+
+    { id: "dental", room: "teeth", price: 300, en: "Dental check-up", mr: "दातांची तपासणी", hi: "दाँतों की जाँच" },
+    { id: "clean", room: "teeth", price: 1000, en: "Cleaning and polishing", mr: "दातांची सफाई आणि पॉलिशिंग", hi: "दाँतों की सफ़ाई और पॉलिश" },
+    { id: "fill", room: "teeth", price: 1200, unit: "tooth", en: "Tooth-coloured filling", mr: "दाताच्या रंगाचे फिलिंग", hi: "दाँत के रंग की फ़िलिंग" },
+    { id: "rcfront", room: "teeth", price: 4500, en: "Root canal, front tooth", mr: "रूट कॅनाल, पुढचा दात", hi: "रूट कैनाल, आगे का दाँत" },
+    { id: "rcback", room: "teeth", price: 7000, en: "Root canal, back tooth", mr: "रूट कॅनाल, दाढ", hi: "रूट कैनाल, दाढ़" },
+    { id: "cap", room: "teeth", price: 4000, from: 1, unit: "tooth", en: "Tooth cap (crown)", mr: "दाताची कॅप (क्राउन)", hi: "दाँत की कैप (क्राउन)" },
+    { id: "extract", room: "teeth", price: 800, from: 1, unit: "tooth", en: "Tooth removal", mr: "दात काढणे", hi: "दाँत निकालना" },
+
+    { id: "pregvisit", room: "mother", price: 600, en: "Pregnancy check-up", mr: "गरोदरपणातील तपासणी", hi: "गर्भावस्था की जाँच" },
+    { id: "pregusg", room: "mother", price: 1500, note: "sex", en: "Pregnancy sonography", mr: "गरोदरपणातील सोनोग्राफी", hi: "गर्भावस्था की सोनोग्राफ़ी" },
+    { id: "childvisit", room: "mother", price: 500, en: "Child specialist visit", mr: "बालरोग तज्ज्ञांची तपासणी", hi: "बाल रोग विशेषज्ञ की जाँच" },
+    { id: "vaccine", room: "mother", price: 150, note: "vaccine", en: "Giving a vaccine", mr: "लस देणे", hi: "टीका लगाना" },
+    { id: "normal", room: "mother", price: 60000, from: 1, en: "Normal delivery, 2-day stay", mr: "नॉर्मल प्रसूती, 2 दिवसांचा मुक्काम", hi: "नॉर्मल डिलीवरी, 2 दिन भर्ती" },
+    { id: "csection", room: "mother", price: 75000, from: 1, en: "Caesarean delivery, 4-day stay", mr: "सिझेरियन प्रसूती, 4 दिवसांचा मुक्काम", hi: "सिज़ेरियन डिलीवरी, 4 दिन भर्ती" },
+
+    { id: "ward", room: "operations", price: 1500, unit: "day", en: "General ward bed", mr: "जनरल वॉर्डमधील बेड", hi: "जनरल वार्ड का बेड" },
+    { id: "shared", room: "operations", price: 2500, unit: "day", en: "Room shared by two", mr: "दोन बेडची खोली", hi: "दो बेड वाला कमरा" },
+    { id: "private", room: "operations", price: 4000, unit: "day", en: "Private AC room", mr: "खासगी एसी खोली", hi: "प्राइवेट एसी कमरा" },
+    { id: "icu", room: "operations", price: 6000, from: 1, unit: "day", en: "ICU bed", mr: "आयसीयू बेड", hi: "आईसीयू बेड" },
+    { id: "cataract", room: "operations", price: 35000, from: 1, unit: "eye", en: "Cataract operation", mr: "मोतीबिंदूची शस्त्रक्रिया", hi: "मोतियाबिंद का ऑपरेशन" },
+    { id: "hernia", room: "operations", price: 80000, from: 1, en: "Hernia operation", mr: "हर्नियाची शस्त्रक्रिया", hi: "हर्निया का ऑपरेशन" },
+    { id: "appendix", room: "operations", price: 60000, from: 1, en: "Appendix operation", mr: "अपेंडिक्सची शस्त्रक्रिया", hi: "अपेंडिक्स का ऑपरेशन" }
+  ],
+
+  /* hours per weekday, minutes after midnight. 0 is Sunday. */
+  doctors: [
+    { id: "nilesh", name: "Dr. Nilesh", role: "Physician", room: "medicine", h: { 1: [[540, 780], [1020, 1200]], 2: [[540, 780], [1020, 1200]], 3: [[540, 780], [1020, 1200]], 4: [[540, 780], [1020, 1200]], 5: [[540, 780], [1020, 1200]], 6: [[540, 780], [1020, 1200]], 0: [[540, 720]] } },
+    { id: "lab", name: "Test counter", role: "Blood tests, X-ray and sonography", room: "tests", counter: 1, h: { 0: [[540, 780]], 1: [[480, 1200]], 2: [[480, 1200]], 3: [[480, 1200]], 4: [[480, 1200]], 5: [[480, 1200]], 6: [[480, 1200]] } },
+    { id: "rukmini", name: "Dr. Rukmini", role: "Skin specialist", room: "skin", h: { 1: [[660, 960]], 2: [[660, 960]], 3: [[660, 960]], 5: [[660, 960]], 6: [[660, 900]] } },
+    { id: "sameer", name: "Dr. Sameer", role: "Dentist", room: "teeth", h: { 1: [[600, 1080]], 2: [[600, 1080]], 3: [[600, 840]], 4: [[600, 1080]], 5: [[600, 1080]], 6: [[600, 1080]] } },
+    { id: "vaishali", name: "Dr. Vaishali", role: "Pregnancy and women's health", room: "mother", h: { 1: [[600, 780]], 2: [[600, 780], [1020, 1140]], 3: [[600, 780]], 4: [[600, 780], [1020, 1140]], 5: [[600, 780]], 6: [[600, 780]] } },
+    { id: "pratik", name: "Dr. Pratik", role: "Child specialist", room: "mother", h: { 1: [[1020, 1200]], 2: [[1020, 1200]], 3: [[1020, 1200]], 4: [[1020, 1200]], 5: [[1020, 1200]], 6: [[1020, 1200]], 0: [[600, 720]] } },
+    { id: "kavita", name: "Dr. Kavita", role: "Surgeon", room: "operations", h: { 1: [[840, 1020]], 2: [[840, 1020]], 3: [[840, 1020]], 4: [[840, 1020]], 5: [[840, 1020]], 6: [[840, 1020]] } }
+  ]
+};
